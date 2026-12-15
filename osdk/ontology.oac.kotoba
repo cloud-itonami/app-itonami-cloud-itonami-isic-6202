@@ -1,0 +1,116 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-cloud-itonami-isic-6202
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.itonamiservicehubisic6202.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-cloud-itonami-isic-6202")
+  (:iri-base "https://itonami.cloud/ns/itonami-service-hub-isic-6202#")
+
+  (class :itonami-service-hub-isic-6202/SupportCase
+    (:extends [:kotoba/Resource])
+    (:implements [:itonami-service-hub-isic-6202/DomainGovernedArtifact])
+    (:primary-key :itonami-service-hub-isic-6202/caseId)
+    (:required [:itonami-service-hub-isic-6202/caseId :itonami-service-hub-isic-6202/title :itonami-service-hub-isic-6202/status :itonami-service-hub-isic-6202/priority :itonami-service-hub-isic-6202/slaDeadline :itonami-service-hub-isic-6202/isOpen :itonami-service-hub-isic-6202/governorId :itonami-service-hub-isic-6202/entryId :itonami-service-hub-isic-6202/sessionId])
+    (:invariant "A case transition is rejected if the SLA deadline exceeds the maximum response time defined by the account's subscriptionTier.")
+    (:meaning "Governance gate that validates whether a support case's SLA response-time commitment is consistent with the linked account's paying subscrip"))
+
+  (class :itonami-service-hub-isic-6202/ServiceAccount
+    (:extends [:kotoba/Resource])
+    (:implements [:itonami-service-hub-isic-6202/DomainGovernedArtifact])
+    (:primary-key :itonami-service-hub-isic-6202/accountId)
+    (:required [:itonami-service-hub-isic-6202/accountId :itonami-service-hub-isic-6202/accountName :itonami-service-hub-isic-6202/subscriptionTier :itonami-service-hub-isic-6202/slaResponseHours :itonami-service-hub-isic-6202/isActive :itonami-service-hub-isic-6202/contractStart :itonami-service-hub-isic-6202/contractEnd :itonami-service-hub-isic-6202/caseId])
+    (:invariant "A case may only transition from status A to status B if (A, B) is in the allowed transition set; all other transitions are rejected.")
+    (:meaning "Governance gate that enforces the valid state-transition sequence for support cases, preventing illegal jumps such as open-to-closed without"))
+
+  (class :itonami-service-hub-isic-6202/ServiceGovernor
+    (:extends [:kotoba/Resource])
+    (:implements [:itonami-service-hub-isic-6202/DomainGovernedArtifact])
+    (:primary-key :itonami-service-hub-isic-6202/governorId)
+    (:required [:itonami-service-hub-isic-6202/governorId :itonami-service-hub-isic-6202/policyVersion :itonami-service-hub-isic-6202/enforcementEnabled :itonami-service-hub-isic-6202/lastPolicySync :itonami-service-hub-isic-6202/totalGatesEvaluated :itonami-service-hub-isic-6202/totalGatesRejected :itonami-service-hub-isic-6202/contractId])
+    (:invariant "A case transition to 'closed' is rejected if the case's current status is already 'closed'.")
+    (:meaning "Governance gate that prevents a support case from being closed more than once, ensuring lifecycle integrity."))
+
+  (class :itonami-service-hub-isic-6202/AuditLedgerEntry
+    (:extends [:kotoba/Resource])
+    (:implements [:itonami-service-hub-isic-6202/DomainGovernedArtifact])
+    (:primary-key :itonami-service-hub-isic-6202/entryId)
+    (:required [:itonami-service-hub-isic-6202/entryId :itonami-service-hub-isic-6202/actionType :itonami-service-hub-isic-6202/actorId :itonami-service-hub-isic-6202/targetEntityId :itonami-service-hub-isic-6202/gateResult :itonami-service-hub-isic-6202/recordedAt :itonami-service-hub-isic-6202/isImmutable])
+    (:invariant "A case action is rejected if the actorId does not appear in the authorized actor registry or if the source provenance token is missing or ex")
+    (:meaning "Governance gate that validates the origin and trustworthiness of data entering the governed pipeline, ensuring only authorized sources can i"))
+
+  (class :itonami-service-hub-isic-6202/AdvisorSession
+    (:extends [:kotoba/Resource])
+    (:implements [:itonami-service-hub-isic-6202/DomainGovernedArtifact])
+    (:primary-key :itonami-service-hub-isic-6202/sessionId)
+    (:required [:itonami-service-hub-isic-6202/sessionId :itonami-service-hub-isic-6202/modelId :itonami-service-hub-isic-6202/isSealed :itonami-service-hub-isic-6202/governorApproval :itonami-service-hub-isic-6202/startedAt :itonami-service-hub-isic-6202/completedAt :itonami-service-hub-isic-6202/tokenCount])
+    (:invariant "No audit ledger entry may be modified or deleted after being appended; entries are ordered by recordedAt and are cryptographically chained.")
+    (:meaning "Structural invariant ensuring the audit ledger is append-only and immutable, providing tamper-evident governance records."))
+
+  (class :itonami-service-hub-isic-6202/PolicyContract
+    (:extends [:kotoba/Resource])
+    (:implements [:itonami-service-hub-isic-6202/DomainGovernedArtifact])
+    (:primary-key :itonami-service-hub-isic-6202/contractId)
+    (:required [:itonami-service-hub-isic-6202/contractId :itonami-service-hub-isic-6202/contractVersion :itonami-service-hub-isic-6202/gateDefinitions :itonami-service-hub-isic-6202/isActive :itonami-service-hub-isic-6202/publishedAt :itonami-service-hub-isic-6202/supersededBy])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "A versioned, machine-readable policy contract defining the gates, invariants, and constraints that the ServiceGovernor enforces."))
+
+  (relation :itonami-service-hub-isic-6202/caseBelongsToAccount
+    (:from :itonami-service-hub-isic-6202/SupportCase)
+    (:to :itonami-service-hub-isic-6202/ServiceAccount)
+    (:foreign-key :itonami-service-hub-isic-6202/caseId))
+
+  (relation :itonami-service-hub-isic-6202/governorOverseesCase
+    (:from :itonami-service-hub-isic-6202/ServiceGovernor)
+    (:to :itonami-service-hub-isic-6202/SupportCase)
+    (:foreign-key :itonami-service-hub-isic-6202/governorId))
+
+  (relation :itonami-service-hub-isic-6202/ledgerRecordsAction
+    (:from :itonami-service-hub-isic-6202/AuditLedgerEntry)
+    (:to :itonami-service-hub-isic-6202/SupportCase)
+    (:foreign-key :itonami-service-hub-isic-6202/entryId))
+
+  (relation :itonami-service-hub-isic-6202/advisorSessionAdvisesCase
+    (:from :itonami-service-hub-isic-6202/AdvisorSession)
+    (:to :itonami-service-hub-isic-6202/SupportCase)
+    (:foreign-key :itonami-service-hub-isic-6202/sessionId))
+
+  (relation :itonami-service-hub-isic-6202/contractGovernsGovernor
+    (:from :itonami-service-hub-isic-6202/PolicyContract)
+    (:to :itonami-service-hub-isic-6202/ServiceGovernor)
+    (:foreign-key :itonami-service-hub-isic-6202/contractId))
+
+  (action :itonami-service-hub-isic-6202/open-support-case
+    (:target :itonami-service-hub-isic-6202/SupportCase)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Creates a new support case, validates the linked account's subscription tier, and sets the initial SLA deadline accordingly."))
+
+  (action :itonami-service-hub-isic-6202/transition-case-status
+    (:target :itonami-service-hub-isic-6202/SupportCase)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Moves a support case to a new lifecycle status, enforcing the case-status-sequence gate and double-close gate via the ServiceGovernor before committing."))
+
+  (action :itonami-service-hub-isic-6202/seal-advisor-session
+    (:target :itonami-service-hub-isic-6202/AdvisorSession)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Seals an LLM advisor session output and routes it through the ServiceGovernor for independent governance review before release."))
+
+  (action :itonami-service-hub-isic-6202/publish-policy-contract
+    (:target :itonami-service-hub-isic-6202/PolicyContract)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Publishes a new version of the policy contract, triggering synchronization with the ServiceGovernor and deactivating the previous version."))
+
+  (action :itonami-service-hub-isic-6202/append-audit-entry
+    (:target :itonami-service-hub-isic-6202/AuditLedgerEntry)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Appends an immutable entry to the audit ledger recording a governed action, gate evaluation, or policy decision."))
+
+)
