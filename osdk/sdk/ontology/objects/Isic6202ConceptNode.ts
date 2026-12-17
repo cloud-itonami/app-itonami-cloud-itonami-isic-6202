@@ -1,7 +1,8 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { SupportCase } from './SupportCase.js';
+import type { Isic6202SchemeEntry } from './Isic6202SchemeEntry.js';
+import type { Isic6202CrosswalkEdge } from './Isic6202CrosswalkEdge.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -15,58 +16,54 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace ServiceAccount {
+export namespace Isic6202ConceptNode {
   export type PropertyKeys =
-    | 'accountId'
-    | 'accountName'
-    | 'caseId'
-    | 'contractEnd'
-    | 'contractStart'
+    | 'canonicalLabel'
+    | 'canonicalTargetId'
+    | 'classificationCode'
+    | 'conceptNodeId'
     | 'createdAt'
     | 'egressPermitted'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isActive'
-    | 'slaResponseHours'
-    | 'subscriptionTier'
+    | 'hierarchyDepth'
+    | 'ontologyVerificationState'
+    | 'parentConceptCode'
+    | 'repositoryAnchorId'
+    | 'schemeEntryId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly account: $SingleLinkAccessor<SupportCase>;
+    readonly crosswalkEdges: Isic6202CrosswalkEdge.ObjectSet;
+    readonly schemeEntry: $SingleLinkAccessor<Isic6202SchemeEntry>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'AccountId'
+     *   display name: 'CanonicalLabel'
      */
-    readonly accountId: $PropType['string'];
+    readonly canonicalLabel: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'AccountName'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly accountName: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'CaseId'
+     *   display name: 'ClassificationCode'
      */
-    readonly caseId: $PropType['string'] | undefined;
+    readonly classificationCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ContractEnd'
+     *   display name: 'ConceptNodeId'
      */
-    readonly contractEnd: $PropType['timestamp'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'ContractStart'
-     */
-    readonly contractStart: $PropType['timestamp'] | undefined;
+    readonly conceptNodeId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -94,21 +91,33 @@ export namespace ServiceAccount {
     /**
      *   property status: active
      *
-     *   display name: 'IsActive'
+     *   display name: 'HierarchyDepth'
      */
-    readonly isActive: $PropType['boolean'] | undefined;
+    readonly hierarchyDepth: $PropType['integer'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SlaResponseHours'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly slaResponseHours: $PropType['integer'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SubscriptionTier'
+     *   display name: 'ParentConceptCode'
      */
-    readonly subscriptionTier: $PropType['string'] | undefined;
+    readonly parentConceptCode: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SchemeEntryId'
+     */
+    readonly schemeEntryId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -124,35 +133,35 @@ export namespace ServiceAccount {
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<ServiceAccount, ServiceAccount.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isic6202ConceptNode, Isic6202ConceptNode.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof ServiceAccount.Props = keyof ServiceAccount.Props,
-  > = $Osdk.Instance<ServiceAccount, OPTIONS, K>;
+    K extends keyof Isic6202ConceptNode.Props = keyof Isic6202ConceptNode.Props,
+  > = $Osdk.Instance<Isic6202ConceptNode, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof ServiceAccount.Props = keyof ServiceAccount.Props,
+    K extends keyof Isic6202ConceptNode.Props = keyof Isic6202ConceptNode.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface ServiceAccount extends $ObjectTypeDefinition {
+export interface Isic6202ConceptNode extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'ServiceAccount';
-  primaryKeyApiName: 'accountId';
+  apiName: 'Isic6202ConceptNode';
+  primaryKeyApiName: 'conceptNodeId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: ServiceAccount.ObjectSet;
-    props: ServiceAccount.Props;
-    linksType: ServiceAccount.Links;
-    strictProps: ServiceAccount.StrictProps;
-    requiredProps: 'accountId';
-    apiName: 'ServiceAccount';
-    description: 'A CRM-managed customer account that holds subscription tier information used for SLA entitlement gating.';
-    displayName: 'Service Account';
+    objectSet: Isic6202ConceptNode.ObjectSet;
+    props: Isic6202ConceptNode.Props;
+    linksType: Isic6202ConceptNode.Links;
+    strictProps: Isic6202ConceptNode.StrictProps;
+    requiredProps: 'conceptNodeId';
+    apiName: 'Isic6202ConceptNode';
+    description: 'Deterministic classification node implementing oac.SangyoKeizaiBunrui.';
+    displayName: 'ISIC-6202 Concept Node';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -160,48 +169,43 @@ export interface ServiceAccount extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      account: $ObjectMetadata.Link<SupportCase, false>;
+      crosswalkEdges: $ObjectMetadata.Link<Isic6202CrosswalkEdge, true>;
+      schemeEntry: $ObjectMetadata.Link<Isic6202SchemeEntry, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'accountId';
+    primaryKeyApiName: 'conceptNodeId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'AccountId'
+       *   display name: 'CanonicalLabel'
        */
-      accountId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      canonicalLabel: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'AccountName'
+       *   display name: 'CanonicalTargetId'
        */
-      accountName: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'CaseId'
+       *   display name: 'ClassificationCode'
        */
-      caseId: $PropertyDef<'string', 'nullable', 'single'>;
+      classificationCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ContractEnd'
+       *   display name: 'ConceptNodeId'
        */
-      contractEnd: $PropertyDef<'timestamp', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'ContractStart'
-       */
-      contractStart: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      conceptNodeId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -229,21 +233,33 @@ export interface ServiceAccount extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsActive'
+       *   display name: 'HierarchyDepth'
        */
-      isActive: $PropertyDef<'boolean', 'nullable', 'single'>;
+      hierarchyDepth: $PropertyDef<'integer', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SlaResponseHours'
+       *   display name: 'OntologyVerificationState'
        */
-      slaResponseHours: $PropertyDef<'integer', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SubscriptionTier'
+       *   display name: 'ParentConceptCode'
        */
-      subscriptionTier: $PropertyDef<'string', 'nullable', 'single'>;
+      parentConceptCode: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SchemeEntryId'
+       */
+      schemeEntryId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -257,21 +273,21 @@ export interface ServiceAccount extends $ObjectTypeDefinition {
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
     };
-    rid: 'ri.ServiceAccount';
+    rid: 'ri.Isic6202ConceptNode';
     status: 'ACTIVE';
-    titleProperty: 'accountId';
+    titleProperty: 'conceptNodeId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const ServiceAccount = {
+export const Isic6202ConceptNode = {
   type: 'object',
-  apiName: 'ServiceAccount',
+  apiName: 'Isic6202ConceptNode',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'accountId',
+  primaryKeyApiName: 'conceptNodeId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.ServiceAccount',
+    rid: 'ri.Isic6202ConceptNode',
   },
-} satisfies ServiceAccount & { internalDoNotUseMetadata: { rid: string } } as ServiceAccount;
+} satisfies Isic6202ConceptNode & { internalDoNotUseMetadata: { rid: string } } as Isic6202ConceptNode;

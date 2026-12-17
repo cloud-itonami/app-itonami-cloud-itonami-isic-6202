@@ -1,10 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { ServiceAccount } from './ServiceAccount.js';
-import type { ServiceGovernor } from './ServiceGovernor.js';
-import type { AuditLedgerEntry } from './AuditLedgerEntry.js';
-import type { AdvisorSession } from './AdvisorSession.js';
+import type { Isic6202SchemeEntry } from './Isic6202SchemeEntry.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -18,38 +15,34 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace SupportCase {
+export namespace Isic6202Receipt {
   export type PropertyKeys =
-    | 'caseId'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
-    | 'entryId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'governorId'
-    | 'isOpen'
-    | 'priority'
-    | 'sessionId'
-    | 'slaDeadline'
-    | 'status'
-    | 'title'
+    | 'ontologyVerificationState'
+    | 'receiptId'
+    | 'repositoryAnchorId'
+    | 'rootCid'
+    | 'schemeEntryId'
+    | 'storageBackend'
     | 'updatedAt'
-    | 'validationDigest';
+    | 'validationDigest'
+    | 'verifiedAt';
 
   export interface Links {
-    readonly advisingSession: $SingleLinkAccessor<AdvisorSession>;
-    readonly governingGovernor: $SingleLinkAccessor<ServiceGovernor>;
-    readonly openCases: ServiceAccount.ObjectSet;
-    readonly recordedCase: $SingleLinkAccessor<AuditLedgerEntry>;
+    readonly schemeEntry: $SingleLinkAccessor<Isic6202SchemeEntry>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'CaseId'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly caseId: $PropType['string'];
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -65,12 +58,6 @@ export namespace SupportCase {
     /**
      *   property status: active
      *
-     *   display name: 'EntryId'
-     */
-    readonly entryId: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'ExecutionMode'
      */
     readonly executionMode: $PropType['string'] | undefined;
@@ -83,45 +70,39 @@ export namespace SupportCase {
     /**
      *   property status: active
      *
-     *   display name: 'GovernorId'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly governorId: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'IsOpen'
+     *   display name: 'ReceiptId'
      */
-    readonly isOpen: $PropType['boolean'] | undefined;
+    readonly receiptId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'Priority'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly priority: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SessionId'
+     *   display name: 'RootCid'
      */
-    readonly sessionId: $PropType['string'] | undefined;
+    readonly rootCid: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SlaDeadline'
+     *   display name: 'SchemeEntryId'
      */
-    readonly slaDeadline: $PropType['timestamp'] | undefined;
+    readonly schemeEntryId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'Status'
+     *   display name: 'StorageBackend'
      */
-    readonly status: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'Title'
-     */
-    readonly title: $PropType['string'] | undefined;
+    readonly storageBackend: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -134,38 +115,44 @@ export namespace SupportCase {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'VerifiedAt'
+     */
+    readonly verifiedAt: $PropType['timestamp'] | undefined;
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<SupportCase, SupportCase.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isic6202Receipt, Isic6202Receipt.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof SupportCase.Props = keyof SupportCase.Props,
-  > = $Osdk.Instance<SupportCase, OPTIONS, K>;
+    K extends keyof Isic6202Receipt.Props = keyof Isic6202Receipt.Props,
+  > = $Osdk.Instance<Isic6202Receipt, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof SupportCase.Props = keyof SupportCase.Props,
+    K extends keyof Isic6202Receipt.Props = keyof Isic6202Receipt.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface SupportCase extends $ObjectTypeDefinition {
+export interface Isic6202Receipt extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'SupportCase';
-  primaryKeyApiName: 'caseId';
+  apiName: 'Isic6202Receipt';
+  primaryKeyApiName: 'receiptId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: SupportCase.ObjectSet;
-    props: SupportCase.Props;
-    linksType: SupportCase.Links;
-    strictProps: SupportCase.StrictProps;
-    requiredProps: 'caseId';
-    apiName: 'SupportCase';
-    description: "A customer support case that moves through a governed lifecycle and is checked against the account's paying subscription tier before any state transition commits.";
-    displayName: 'Support Case';
+    objectSet: Isic6202Receipt.ObjectSet;
+    props: Isic6202Receipt.Props;
+    linksType: Isic6202Receipt.Links;
+    strictProps: Isic6202Receipt.StrictProps;
+    requiredProps: 'receiptId';
+    apiName: 'Isic6202Receipt';
+    description: 'Content-addressed CARv2 / B2 persistence receipt for ISIC-6202.';
+    displayName: 'ISIC-6202 Yataverse Receipt';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -173,27 +160,24 @@ export interface SupportCase extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      advisingSession: $ObjectMetadata.Link<AdvisorSession, false>;
-      governingGovernor: $ObjectMetadata.Link<ServiceGovernor, false>;
-      openCases: $ObjectMetadata.Link<ServiceAccount, true>;
-      recordedCase: $ObjectMetadata.Link<AuditLedgerEntry, false>;
+      schemeEntry: $ObjectMetadata.Link<Isic6202SchemeEntry, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'caseId';
+    primaryKeyApiName: 'receiptId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'CaseId'
+       *   display name: 'CanonicalTargetId'
        */
-      caseId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -209,12 +193,6 @@ export interface SupportCase extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EntryId'
-       */
-      entryId: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'ExecutionMode'
        */
       executionMode: $PropertyDef<'string', 'nullable', 'single'>;
@@ -227,45 +205,39 @@ export interface SupportCase extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'GovernorId'
+       *   display name: 'OntologyVerificationState'
        */
-      governorId: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'IsOpen'
+       *   display name: 'ReceiptId'
        */
-      isOpen: $PropertyDef<'boolean', 'nullable', 'single'>;
+      receiptId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'Priority'
+       *   display name: 'RepositoryAnchorId'
        */
-      priority: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SessionId'
+       *   display name: 'RootCid'
        */
-      sessionId: $PropertyDef<'string', 'nullable', 'single'>;
+      rootCid: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SlaDeadline'
+       *   display name: 'SchemeEntryId'
        */
-      slaDeadline: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      schemeEntryId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'Status'
+       *   display name: 'StorageBackend'
        */
-      status: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'Title'
-       */
-      title: $PropertyDef<'string', 'nullable', 'single'>;
+      storageBackend: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -278,22 +250,28 @@ export interface SupportCase extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'VerifiedAt'
+       */
+      verifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
     };
-    rid: 'ri.SupportCase';
+    rid: 'ri.Isic6202Receipt';
     status: 'ACTIVE';
-    titleProperty: 'caseId';
+    titleProperty: 'receiptId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const SupportCase = {
+export const Isic6202Receipt = {
   type: 'object',
-  apiName: 'SupportCase',
+  apiName: 'Isic6202Receipt',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'caseId',
+  primaryKeyApiName: 'receiptId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.SupportCase',
+    rid: 'ri.Isic6202Receipt',
   },
-} satisfies SupportCase & { internalDoNotUseMetadata: { rid: string } } as SupportCase;
+} satisfies Isic6202Receipt & { internalDoNotUseMetadata: { rid: string } } as Isic6202Receipt;
