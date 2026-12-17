@@ -1,8 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { SupportCase } from './SupportCase.js';
-import type { PolicyContract } from './PolicyContract.js';
+import type { Isic6202ConceptNode } from './Isic6202ConceptNode.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -16,34 +15,40 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace ServiceGovernor {
+export namespace Isic6202CrosswalkEdge {
   export type PropertyKeys =
-    | 'contractId'
+    | 'canonicalTargetId'
+    | 'conceptNodeId'
     | 'createdAt'
+    | 'crosswalkEdgeId'
     | 'egressPermitted'
-    | 'enforcementEnabled'
     | 'executionMode'
     | 'governanceStatus'
-    | 'governorId'
-    | 'lastPolicySync'
-    | 'policyVersion'
-    | 'totalGatesEvaluated'
-    | 'totalGatesRejected'
+    | 'mappingRelation'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'targetConceptCode'
+    | 'targetSchemeCode'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly governedCases: SupportCase.ObjectSet;
-    readonly governedGovernor: $SingleLinkAccessor<PolicyContract>;
+    readonly sourceConcept: $SingleLinkAccessor<Isic6202ConceptNode>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'ContractId'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly contractId: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ConceptNodeId'
+     */
+    readonly conceptNodeId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -53,15 +58,15 @@ export namespace ServiceGovernor {
     /**
      *   property status: active
      *
-     *   display name: 'EgressPermitted'
+     *   display name: 'CrosswalkEdgeId'
      */
-    readonly egressPermitted: $PropType['boolean'] | undefined;
+    readonly crosswalkEdgeId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'EnforcementEnabled'
+     *   display name: 'EgressPermitted'
      */
-    readonly enforcementEnabled: $PropType['boolean'] | undefined;
+    readonly egressPermitted: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
@@ -77,33 +82,33 @@ export namespace ServiceGovernor {
     /**
      *   property status: active
      *
-     *   display name: 'GovernorId'
+     *   display name: 'MappingRelation'
      */
-    readonly governorId: $PropType['string'];
+    readonly mappingRelation: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'LastPolicySync'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly lastPolicySync: $PropType['timestamp'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'PolicyVersion'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly policyVersion: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'TotalGatesEvaluated'
+     *   display name: 'TargetConceptCode'
      */
-    readonly totalGatesEvaluated: $PropType['integer'] | undefined;
+    readonly targetConceptCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'TotalGatesRejected'
+     *   display name: 'TargetSchemeCode'
      */
-    readonly totalGatesRejected: $PropType['integer'] | undefined;
+    readonly targetSchemeCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -119,35 +124,35 @@ export namespace ServiceGovernor {
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<ServiceGovernor, ServiceGovernor.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isic6202CrosswalkEdge, Isic6202CrosswalkEdge.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof ServiceGovernor.Props = keyof ServiceGovernor.Props,
-  > = $Osdk.Instance<ServiceGovernor, OPTIONS, K>;
+    K extends keyof Isic6202CrosswalkEdge.Props = keyof Isic6202CrosswalkEdge.Props,
+  > = $Osdk.Instance<Isic6202CrosswalkEdge, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof ServiceGovernor.Props = keyof ServiceGovernor.Props,
+    K extends keyof Isic6202CrosswalkEdge.Props = keyof Isic6202CrosswalkEdge.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface ServiceGovernor extends $ObjectTypeDefinition {
+export interface Isic6202CrosswalkEdge extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'ServiceGovernor';
-  primaryKeyApiName: 'governorId';
+  apiName: 'Isic6202CrosswalkEdge';
+  primaryKeyApiName: 'crosswalkEdgeId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: ServiceGovernor.ObjectSet;
-    props: ServiceGovernor.Props;
-    linksType: ServiceGovernor.Links;
-    strictProps: ServiceGovernor.StrictProps;
-    requiredProps: 'governorId';
-    apiName: 'ServiceGovernor';
-    description: 'The independent governance actor that enforces SLA-tier gates, case-status sequence gates, double-close gates, and source-provenance gates before any case transition commits.';
-    displayName: 'Service Governor';
+    objectSet: Isic6202CrosswalkEdge.ObjectSet;
+    props: Isic6202CrosswalkEdge.Props;
+    linksType: Isic6202CrosswalkEdge.Links;
+    strictProps: Isic6202CrosswalkEdge.StrictProps;
+    requiredProps: 'crosswalkEdgeId';
+    apiName: 'Isic6202CrosswalkEdge';
+    description: 'Deterministic typed crosswalk link connecting ISIC-6202 concepts to external registries.';
+    displayName: 'ISIC-6202 Crosswalk Edge';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -155,25 +160,30 @@ export interface ServiceGovernor extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      governedCases: $ObjectMetadata.Link<SupportCase, true>;
-      governedGovernor: $ObjectMetadata.Link<PolicyContract, false>;
+      sourceConcept: $ObjectMetadata.Link<Isic6202ConceptNode, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'governorId';
+    primaryKeyApiName: 'crosswalkEdgeId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'ContractId'
+       *   display name: 'CanonicalTargetId'
        */
-      contractId: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ConceptNodeId'
+       */
+      conceptNodeId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -183,15 +193,15 @@ export interface ServiceGovernor extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EgressPermitted'
+       *   display name: 'CrosswalkEdgeId'
        */
-      egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
+      crosswalkEdgeId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'EnforcementEnabled'
+       *   display name: 'EgressPermitted'
        */
-      enforcementEnabled: $PropertyDef<'boolean', 'nullable', 'single'>;
+      egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -207,33 +217,33 @@ export interface ServiceGovernor extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'GovernorId'
+       *   display name: 'MappingRelation'
        */
-      governorId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      mappingRelation: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'LastPolicySync'
+       *   display name: 'OntologyVerificationState'
        */
-      lastPolicySync: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'PolicyVersion'
+       *   display name: 'RepositoryAnchorId'
        */
-      policyVersion: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'TotalGatesEvaluated'
+       *   display name: 'TargetConceptCode'
        */
-      totalGatesEvaluated: $PropertyDef<'integer', 'nullable', 'single'>;
+      targetConceptCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'TotalGatesRejected'
+       *   display name: 'TargetSchemeCode'
        */
-      totalGatesRejected: $PropertyDef<'integer', 'nullable', 'single'>;
+      targetSchemeCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -247,21 +257,21 @@ export interface ServiceGovernor extends $ObjectTypeDefinition {
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
     };
-    rid: 'ri.ServiceGovernor';
+    rid: 'ri.Isic6202CrosswalkEdge';
     status: 'ACTIVE';
-    titleProperty: 'governorId';
+    titleProperty: 'crosswalkEdgeId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const ServiceGovernor = {
+export const Isic6202CrosswalkEdge = {
   type: 'object',
-  apiName: 'ServiceGovernor',
+  apiName: 'Isic6202CrosswalkEdge',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'governorId',
+  primaryKeyApiName: 'crosswalkEdgeId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.ServiceGovernor',
+    rid: 'ri.Isic6202CrosswalkEdge',
   },
-} satisfies ServiceGovernor & { internalDoNotUseMetadata: { rid: string } } as ServiceGovernor;
+} satisfies Isic6202CrosswalkEdge & { internalDoNotUseMetadata: { rid: string } } as Isic6202CrosswalkEdge;
