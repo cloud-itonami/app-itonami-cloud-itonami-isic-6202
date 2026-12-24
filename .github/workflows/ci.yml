@@ -7,10 +7,9 @@ name: ci
 # credentials and a target-infrastructure decision that are explicitly
 # out of scope here (see the task this workflow was added for).
 
+# Manual only: the checks run from .awai/ci.json on the Awai VM plane (AWAI-4466).
 on:
-  push:
-    branches: [main]
-  pull_request:
+  workflow_dispatch:
 
 jobs:
   test:
